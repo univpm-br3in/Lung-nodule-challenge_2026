@@ -1,0 +1,29 @@
+# Deep learning framework
+# Install separately with the appropriate CUDA version:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Pre-trained backbone (ConvNeXtV2-B)
+timm>=1.0.3
+
+# Medical imaging utilities (determinism, meta-tensor control)
+monai>=1.3.0
+
+# Image processing
+opencv-python>=4.9.0
+scikit-image>=0.22.0
+Pillow>=10.2.0
+
+# Numerical / data
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Machine learning utilities (GroupKFold)
+scikit-learn>=1.4.0
+
+# Optimization (Hungarian matching)
+scipy>=1.12.0
+
+# Training monitoring
+tensorboard>=2.16.0

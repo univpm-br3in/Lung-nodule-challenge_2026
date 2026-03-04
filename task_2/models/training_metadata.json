@@ -1,0 +1,10 @@
+{
+  "fold_best_thresholds": [
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02
+  ],
+  "median_best_threshold": 0.02
+}
