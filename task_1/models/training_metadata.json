@@ -1,0 +1,18 @@
+{
+  "ensemble_threshold": 0.5100000000000001,
+  "ensemble_metrics": {
+    "accuracy": 0.8518776077885952,
+    "precision": 0.5999158603281447,
+    "recall": 0.5060326472675657,
+    "f1": 0.5489894128970164,
+    "auc_roc": 0.7632320658404761,
+    "specificity": 0.9268461538461539
+  },
+  "backbone": "convnext",
+  "n_folds": 5,
+  "tta_hflip": true,
+  "tta_angles": [
+    10,
+    -10
+  ]
+}
