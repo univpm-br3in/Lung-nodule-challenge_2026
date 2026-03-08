@@ -8,11 +8,8 @@ Requirements:
   - 5 trained checkpoints in models/ (produced by train_pipeline.py)
   - training_metadata.json in models/ (threshold + metrics)
 
-Usage (on Colab):
-    !python predict.py --test_dir /path/to/test_images
-
-    # Override threshold:
-    !python predict.py --test_dir /path/to/test_images --threshold 0.35
+Usage:
+    python predict.py --test_dir /path/to/test_images --output_dir /path/to/output/
 """
 
 import argparse
@@ -35,7 +32,6 @@ from src.dataset import (
     get_val_transforms,
 )
 from src.utils import (
-    ensure_dirs,
     generate_submission,
     load_all_fold_checkpoints,
     load_training_metadata,
@@ -54,10 +50,10 @@ def main():
         help="Path to directory containing test images (PNG/JPG).",
     )
     parser.add_argument(
-        "--output",
+        "--output_dir",
         type=str,
-        default=None,
-        help="Output CSV path. Default: outputs/submission_final.csv",
+        default=CFG["outputs_dir"],
+        help="Directory where classification_test_results.csv will be saved. Default: outputs/",
     )
     parser.add_argument(
         "--threshold",
@@ -74,8 +70,6 @@ def main():
         print("Google Drive mounted.")
     except Exception:
         print("Drive already mounted or not on Colab — skipping.")
-
-    ensure_dirs()
 
     # --- Load threshold from metadata ---
     metadata  = load_training_metadata()
@@ -152,8 +146,8 @@ def main():
     print("=" * 60)
 
     filenames   = [Path(d["image"]).name for d in test_dicts]
-    output_path = args.output or os.path.join(CFG["outputs_dir"], "submission_final.csv")
-    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    output_path = os.path.join(args.output_dir, "classification_test_results.csv")
+    os.makedirs(args.output_dir, exist_ok=True)
 
     generate_submission(filenames, probs, threshold, output_path)
 

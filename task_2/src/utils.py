@@ -170,8 +170,8 @@ def load_checkpoint(model, path: str) -> Dict:
 # ── Submission CSV ────────────────────────────────────────────────────────────
 
 def write_submission(predictions: List[Dict], out_path: str) -> None:
-    """Write file_name;x;y CSV in original image pixel space."""
-    df = pd.DataFrame(predictions, columns=["file_name", "x", "y"])
+    """Write file_name;x;y;confidence CSV in original image pixel space."""
+    df = pd.DataFrame(predictions, columns=["file_name", "x", "y", "confidence"])
     df[["x", "y"]] = df[["x", "y"]].round(1)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     df.to_csv(out_path, sep=";", index=False)

@@ -425,9 +425,9 @@ def generate_submission(
     threshold: float,
     output_path: str,
 ) -> None:
-    """Generate submission CSV. Format: file_name;label ('Nodule' or 'No Finding')."""
+    """Generate submission CSV. Format: file_name;label;confidence."""
     preds = np.where(probs >= threshold, "Nodule", "No Finding")
-    df    = pd.DataFrame({"file_name": filenames, "label": preds})
+    df    = pd.DataFrame({"file_name": filenames, "label": preds, "confidence": probs})
     df.to_csv(output_path, sep=";", index=False)
     n_pos = (preds == "Nodule").sum()
     print(f"\nSubmission saved to: {output_path}")

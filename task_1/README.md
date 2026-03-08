@@ -220,16 +220,20 @@ tensorboard --logdir logs/tensorboard
 ### 6. Run inference
 
 ```bash
-python predict.py --test_dir /path/to/test/images
+python predict.py --test_dir /path/to/test/images --output_dir /path/to/output/
 ```
 
 Optional arguments:
 ```
---output     /path/to/output.csv   (default: outputs/submission_final.csv)
---threshold  0.51                  (default: loaded from models/training_metadata.json)
+--output_dir  /path/to/output/   (default: outputs/)
+--threshold   0.51               (default: loaded from models/training_metadata.json)
 ```
 
-This loads the 5 pre-trained checkpoints, runs the ensemble + TTA pipeline, and writes the submission CSV.
+This loads the 5 pre-trained checkpoints, runs the ensemble + TTA pipeline, and writes:
+
+```
+<output_dir>/classification_test_results.csv
+```
 
 ### 7. Explore with notebooks
 

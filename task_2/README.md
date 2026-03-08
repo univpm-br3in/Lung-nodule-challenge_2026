@@ -118,7 +118,7 @@ MDE_all = (Σ matched_distances + d_max × n_missed) / n_gt
 
 - **TTA**: 4 passes per model (identity, horizontal flip, +10° rotation, −10° rotation); heatmaps are averaged after inverse-transforming each augmented prediction
 - **Ensemble**: TTA heatmaps from all 5 fold models are averaged before peak extraction
-- **Peak extraction**: `skimage.peak_local_max` + soft-argmax refinement in a local (2σ+1)² window for sub-pixel precision; the top-1 peak is reported as (x, y) in the original image pixel space
+- **Peak extraction**: `skimage.peak_local_max` + soft-argmax refinement in a local (2σ+1)² window for sub-pixel precision; all peaks above the detection threshold are reported as (x, y) in the original image pixel space (one row per detected nodule)
 
 ### Results (Validation)
 
@@ -170,7 +170,7 @@ source venv/bin/activate       # Linux/macOS
 # venv\Scripts\activate        # Windows
 
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-pip install timm opencv-python scikit-image scikit-learn scipy tensorboard
+pip install -r requirements.txt
 ```
 
 ### 4. Prepare the dataset
@@ -209,16 +209,22 @@ tensorboard --logdir logs/tensorboard
 ### 6. Run inference
 
 ```bash
-python predict.py --test_dir /path/to/test/images
+python predict.py --test_dir /path/to/test/images --output_dir /path/to/output/
+```
+
+Optional arguments:
+```
+--output_dir  /path/to/output/   (default: outputs/)
+--ckpt_dir    /path/to/models/   (default: models/)
 ```
 
 This loads the 5 pre-trained checkpoints, runs the ensemble + TTA pipeline, and writes:
 
 ```
-outputs/submission_localization.csv
+<output_dir>/localization_test_results.csv
 ```
 
-Format: `file_name;x;y` (semicolon-separated, coordinates in original image pixel space).
+Format: `file_name;x;y;confidence` (semicolon-separated, coordinates in original image pixel space).
 
 ### 7. Explore with notebooks
 

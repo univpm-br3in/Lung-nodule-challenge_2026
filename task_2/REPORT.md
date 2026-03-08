@@ -112,7 +112,7 @@ Best checkpoint per fold = lowest MDE\_all on the validation set.
 4 passes per model: identity, horizontal flip, +10° rotation, −10° rotation. Heatmaps are averaged after inverse-transforming each augmented prediction back to the original orientation.
 
 ### Peak Extraction
-`skimage.peak_local_max` with a soft-argmax refinement in a local (2σ+1)² window for sub-pixel precision. The top-1 peak is reported as the predicted (x, y) coordinate in original image pixel space.
+`skimage.peak_local_max` with a soft-argmax refinement in a local (2σ+1)² window for sub-pixel precision. All peaks above the detection threshold are reported as (x, y) coordinates in original image pixel space (one row per detected nodule).
 
 ### Ensemble
 5-fold ensemble: TTA heatmaps from all 5 fold models are averaged before peak extraction.

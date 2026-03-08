@@ -1,9 +1,9 @@
 # LungGuard 2026 — Task 2: Nodule Localization — Inference (5-Fold Ensemble)
 #
 # Run from task_2/ directory:
-#     python predict.py --test_dir /content/data/lidc_png_16_bit/lidc_png_16_bit
+#     python predict.py --test_dir /path/to/test/images --output_dir /path/to/output/
 #
-# Output: outputs/submission_localization.csv  (file_name;x;y)
+# Output: <output_dir>/localization_test_results.csv  (file_name;x;y;confidence)
 
 import argparse
 import glob
@@ -23,8 +23,8 @@ from src.utils import load_checkpoint, ensemble_tta_predict, extract_peaks, writ
 parser = argparse.ArgumentParser()
 parser.add_argument("--test_dir",  type=str, required=True)
 parser.add_argument("--ckpt_dir",  type=str, default=CFG["models_dir"])
-parser.add_argument("--out",       type=str,
-                    default=os.path.join(CFG["outputs_dir"], "submission_localization.csv"))
+parser.add_argument("--output_dir", type=str, default=CFG["outputs_dir"],
+                    help="Directory where localization_test_results.csv will be saved. Default: outputs/")
 args = parser.parse_args()
 
 # ── Load peak threshold from training metadata ─────────────────────────────────
@@ -90,11 +90,11 @@ for fname in image_files:
     elapsed_ms             = (time.time() - t0) * 1000
     timings_ms.append(elapsed_ms)
 
-    x, y, score = peaks[0]
-    predictions.append({"file_name": fname, "x": x, "y": y})
-    print(f"  {fname}  x={x:.1f}  y={y:.1f}  score={score:.3f}  [{elapsed_ms:.0f} ms]")
+    for x, y, score in peaks:
+        predictions.append({"file_name": fname, "x": x, "y": y, "confidence": score})
+    print(f"  {fname}  {len(peaks)} peak(s)  [{elapsed_ms:.0f} ms]")
 
-write_submission(predictions, args.out)
+write_submission(predictions, os.path.join(args.output_dir, "localization_test_results.csv"))
 
 # ── Timing summary ────────────────────────────────────────────────────────────
 
